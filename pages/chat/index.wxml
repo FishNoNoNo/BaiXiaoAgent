@@ -1,0 +1,39 @@
+<view class="container">
+    <!-- 背景图片 -->
+    <image class="bg-image" src="/static/images/back.png" mode="aspectFill"></image>
+
+    <!-- 初始状态的居中对话框 -->
+    <view class="center-box {{messages.length > 0 ? 'hidden' : ''}}">
+        <view class="welcome-input-box">
+            <input class="message-input" value="{{inputValue}}" placeholder="有什么想问我的..." placeholder-class="input-placeholder" bindinput="onInput" bindconfirm="sendMessage" confirm-type="send" cursor-spacing="20" />
+            <view class="send-btn {{canSend ? 'active' : 'disabled'}}" bindtap="sendMessage">
+                发送
+            </view>
+        </view>
+    </view>
+
+    <!-- 聊天消息列表 -->
+    <view class="chat-container {{messages.length > 0 ? 'visible' : 'hidden'}}" style="padding-bottom: {{messageAreaPadding}};">
+        <scroll-view class="message-list" id="message-list">
+            <view wx:for="{{messages}}" wx:key="timestamp">
+                <!-- <text>msg-{{index}}</text> -->
+                <message-bubble content="{{item.content}}" type="{{item.type}}" typing="{{item.typing}}" />
+            </view>
+        </scroll-view>
+    </view>
+
+    <!-- 底部输入区域 -->
+    <view class="input-area {{messages.length > 0 ? 'visible' : 'hidden'}}" style="bottom: {{keyboardHeight}};">
+        <view class="input-box">
+            <input class="message-input" value="{{inputValue}}" placeholder="输入消息..." placeholder-class="input-placeholder" bindinput="onInput" bindconfirm="sendMessage" confirm-type="send" cursor-spacing="20" />
+            <view class="send-btn {{canSend ? 'active' : 'disabled'}}" bindtap="sendMessage">
+                发送
+            </view>
+        </view>
+    </view>
+
+    <!-- 清空聊天记录按钮 -->
+    <view class="clear-btn" bindtap="clearHistory" wx:if="{{messages.length > 0}}">
+        <image class="clear-icon" src="/static/images/clear.png" mode="aspectFit"></image>
+    </view>
+</view>

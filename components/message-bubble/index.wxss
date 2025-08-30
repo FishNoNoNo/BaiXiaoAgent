@@ -1,0 +1,80 @@
+/* components/message-bubble/index.wxss */
+.message {
+  display: flex;
+  margin: 16rpx 24rpx;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.message-user {
+  justify-content: flex-end;
+}
+
+.message-ai {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 16rpx 24rpx;
+  border: 4rpx solid;
+  font-size: 28rpx;
+  line-height: 1.5;
+  word-wrap: break-word;
+  position: relative;
+}
+
+.message-user .bubble {
+  background-color: #4a9eff;
+  border-color: #ffffff;
+  color: #ffffff;
+  border-radius: 24rpx 24rpx 0 24rpx;
+}
+
+.message-ai .bubble {
+  background-color: #2a2a3a;
+  border-color: #4a9eff;
+  color: #ffffff;
+  border-radius: 24rpx 24rpx 24rpx 0;
+}
+
+.typing-indicator {
+  display: flex;
+  padding: 8rpx 0;
+}
+
+.dot {
+  width: 8rpx;
+  height: 8rpx;
+  margin: 0 4rpx;
+  background-color: #ffffff;
+  border-radius: 50%;
+  animation: bounce 1s infinite;
+}
+
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-4rpx);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} 

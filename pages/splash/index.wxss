@@ -1,0 +1,7 @@
+/* pages/splash/index.wxss */
+canvas {
+  width: 100%;
+  height: 100vh;
+  display: block;
+  background-color: #1a1a2e;
+} 

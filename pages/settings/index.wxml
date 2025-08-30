@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="settings-list">
+    <!-- API设置 -->
+    <view class="settings-group">
+      <view class="settings-item" bindtap="setApiKey">
+        <view class="item-content">
+          <view class="item-title">API密钥设置</view>
+          <view class="item-desc">{{cozeApiKey ? '已设置' : '未设置'}}</view>
+        </view>
+        <view class="item-arrow"></view>
+      </view>
+    </view>
+
+    <!-- 主题设置 -->
+    <view class="settings-group">
+      <view class="settings-item" bindtap="toggleDarkMode">
+        <view class="item-content">
+          <view class="item-title">深色模式</view>
+        </view>
+        <view class="switch {{darkMode ? 'switch-on' : ''}}">
+          <view class="switch-handle"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数据管理 -->
+    <view class="settings-group">
+      <view class="settings-item warning" bindtap="clearHistory">
+        <view class="item-content">
+          <view class="item-title">清空聊天记录</view>
+          <view class="item-desc">此操作不可恢复</view>
+        </view>
+        <view class="item-arrow"></view>
+      </view>
+    </view>
+
+    <!-- 关于信息 -->
+    <view class="settings-group">
+      <view class="settings-item" bindtap="showAbout">
+        <view class="item-content">
+          <view class="item-title">关于</view>
+          <view class="item-desc">{{about.name}} v{{version}}</view>
+        </view>
+        <view class="item-arrow"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部版权信息 -->
+  <view class="footer">
+    <view class="copyright">{{about.name}} © 2024</view>
+    <view class="version">Version {{version}}</view>
+  </view>
+</view> 

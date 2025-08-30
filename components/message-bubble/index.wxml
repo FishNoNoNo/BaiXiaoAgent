@@ -1,0 +1,10 @@
+<view class="message {{type === 'user' ? 'message-user' : 'message-ai'}}">
+  <view class="bubble">
+    <text>{{displayContent}}</text>
+    <view class="typing-indicator" wx:if="{{type === 'ai' && typing && !displayContent}}">
+      <view class="dot"></view>
+      <view class="dot"></view>
+      <view class="dot"></view>
+    </view>
+  </view>
+</view> 

@@ -1,0 +1,5 @@
+<canvas
+  type="2d"
+  id="splashCanvas"
+  style="width: {{canvasWidth}}px; height: {{canvasHeight}}px; position: fixed; left: 0; top: 0;"
+></canvas> 

@@ -1,0 +1,8 @@
+{
+  "navigationBarBackgroundColor": "#1a1a2e",
+  "navigationBarTextStyle": "white",
+  "navigationBarTitleText": "校猫百晓生",
+  "usingComponents": {
+    "message-bubble": "/components/message-bubble/index"
+  }
+} 
